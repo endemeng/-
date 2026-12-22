@@ -3,75 +3,75 @@
     <head>
         <meta charset="UTF-8">
         <title>非遗舞狮</title>
-        <link href="css/wushi.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="css\wushi.css">
     </head>
-        <body>
+    <body>
+        <header>
             <div class="slider">
                 <div class="slider-wrap" id="wrap">
                     <img src="img\image1.png" alt="图1">
                     <img src="img\fengmian2.jpg" alt="图2">
                     <img src="img\fengmian3.jpg" alt="图3">
-                </div>
-                <button class="slider-btn prev" onclick="prev()">←</button>
-                <button class="slider-btn next" onclick="next()">→</button>
+                    </div>
+                    <button class="slider-btn prev" onclick="prev()">←</button>
+                    <button class="slider-btn next" onclick="next()">→</button>
                 <div class="dot-box" id="dots"></div>
             </div>
 
             <script>
-                const wrap = document.getElementById('wrap');
-                const dotsBox = document.getElementById('dots');
-                let index = 0;
-                const imgNum = 3;
-                let timer;
+            const wrap = document.getElementById('wrap');
+            const dotsBox = document.getElementById('dots');
+            let index = 0;
+            const imgNum = 3;
+            let timer;
 
-                for(let i=0;i<imgNum;i++){
+            for(let i=0;i<imgNum;i++){
                 const d = document.createElement('div');
                 d.className = 'dot';
                 if(i===0) d.classList.add('active');
                 d.onclick = ()=> go(i);
                 dotsBox.appendChild(d);
-                }
-                const dots = document.querySelectorAll('.dot');
+            }
+            const dots = document.querySelectorAll('.dot');
 
-                function go(n){
+            function go(n){
                 index = n;
                 wrap.style.transform = `translateX(-${index * 100 / imgNum}%)`;
                 dots.forEach(d=>d.classList.remove('active'));
                 dots[index].classList.add('active');
-                }
-                function next(){
+            }
+            function next(){
                 index = (index +1) % imgNum;
                 go(index);
-                }
-                function prev(){
+            }
+            function prev(){
                 index = (index -1 + imgNum) % imgNum;
                 go(index);
-                }
-                function autoPlay(){
+            }
+            function autoPlay(){
                 timer = setInterval(next, 3000);
-                }
-                autoPlay();
-                document.querySelector('.slider').onmouseenter = ()=> clearInterval(timer);
-                document.querySelector('.slider').onmouseleave = ()=> autoPlay();
+            }
+            autoPlay();
+            document.querySelector('.slider').onmouseenter = ()=> clearInterval(timer);
+            document.querySelector('.slider').onmouseleave = ()=> autoPlay();
             </script>
+        </header>
 
-            <main style="text-align: center;">
+        <main>
+            <form action="#" method="get">
+                <input type="text" name="search" placeholder="请输入搜索内容">
+                <button type="submit">搜索</button>
+            </form>
 
-                <form action="#" method="get">
-                    <input type="text" name="search" placeholder="请输入搜索内容">
-                    <button type="submit">搜索</button>
-                </form>
+            <nav aria-label="主导航" style="text-align: center; font-family: 黑体;">
+                <a href="index.html">首页</a>
+                <a href="nanshi.html">南狮</a>
+                <a href="beishi.html">北狮</a>
+            </nav>
 
-                <div>
-                    <nav aria-label="主导航">
-                        <a href="index.html">首页</a>
-                        <a href="nanshi.html">南狮</a> 
-                        <a href="beishi.html">北狮</a>
-                    </nav>
-                </div>
-                <div style="background-color: aliceblue; width: 100%; display: flex; gap: 10px;">
-                    <div id="content">
-                        <br>
+            <div class="container-row">
+                <div id="content">
+                    <br>
                         <p>
                             <h1>南狮</h1>
                                 南狮运动是利用人体多种姿态和狮头、狮尾双人配合，在行进动态和静态造型变化中将力度、
@@ -95,8 +95,30 @@
                             增强体质和继承传统特色的作用.
                             <br><br>
                         </p>
-                    </div>
                 </div>
-            </main>
-        </body>
+
+                <div id="menu">
+                    <h3>栏目导航</h3>
+                    <ul>
+                        <li><a href="baomingbiao.html">报名入口</a></li>
+                        <li><a href="#">南狮介绍</a></li>
+                        <li><a href="#">北狮介绍</a></li>
+                        <li><a href="#">舞狮视频</a></li>
+                        <li><a href="#">赛事活动</a></li>
+                        <li><a href="#">舞狮起源</a></li>
+                    </ul>
+                    <br>
+                    <nav>
+                        <img class="small-img" src="img\xaio1.jpg" alt="小图1">
+                        <img class="small-img" src="img\xiao2.jpg" alt="小图2">
+                        <img class="small-img" src="img\xiao3.jpg" alt="小图3">
+                    </nav>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>非遗舞狮文化宣传网站｜作业展示</p>
+        </footer>
+    </body>
 </html>

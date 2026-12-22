@@ -3,75 +3,140 @@
     <head>
         <meta charset="UTF-8">
         <title>非遗舞狮</title>
-        <link href="css/wushi.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="css\wushi.css">
     </head>
-        <body>
+    <body>
+        <header>
             <div class="slider">
                 <div class="slider-wrap" id="wrap">
                     <img src="img\image1.png" alt="图1">
                     <img src="img\fengmian2.jpg" alt="图2">
                     <img src="img\fengmian3.jpg" alt="图3">
-                </div>
-                <button class="slider-btn prev" onclick="prev()">←</button>
-                <button class="slider-btn next" onclick="next()">→</button>
+                    </div>
+                    <button class="slider-btn prev" onclick="prev()">←</button>
+                    <button class="slider-btn next" onclick="next()">→</button>
                 <div class="dot-box" id="dots"></div>
             </div>
 
             <script>
-                const wrap = document.getElementById('wrap');
-                const dotsBox = document.getElementById('dots');
-                let index = 0;
-                const imgNum = 3;
-                let timer;
+            const wrap = document.getElementById('wrap');
+            const dotsBox = document.getElementById('dots');
+            let index = 0;
+            const imgNum = 3;
+            let timer;
 
-                for(let i=0;i<imgNum;i++){
+            for(let i=0;i<imgNum;i++){
                 const d = document.createElement('div');
                 d.className = 'dot';
                 if(i===0) d.classList.add('active');
                 d.onclick = ()=> go(i);
                 dotsBox.appendChild(d);
-                }
-                const dots = document.querySelectorAll('.dot');
+            }
+            const dots = document.querySelectorAll('.dot');
 
-                function go(n){
+            function go(n){
                 index = n;
                 wrap.style.transform = `translateX(-${index * 100 / imgNum}%)`;
                 dots.forEach(d=>d.classList.remove('active'));
                 dots[index].classList.add('active');
-                }
-                function next(){
+            }
+            function next(){
                 index = (index +1) % imgNum;
                 go(index);
-                }
-                function prev(){
+            }
+            function prev(){
                 index = (index -1 + imgNum) % imgNum;
                 go(index);
-                }
-                function autoPlay(){
+            }
+            function autoPlay(){
                 timer = setInterval(next, 3000);
-                }
-                autoPlay();
-                document.querySelector('.slider').onmouseenter = ()=> clearInterval(timer);
-                document.querySelector('.slider').onmouseleave = ()=> autoPlay();
+            }
+            autoPlay();
+            document.querySelector('.slider').onmouseenter = ()=> clearInterval(timer);
+            document.querySelector('.slider').onmouseleave = ()=> autoPlay();
             </script>
+        </header>
 
-            <main style="text-align: center;">
+        <main>
+            <form action="#" method="get">
+                <input type="text" name="search" placeholder="请输入搜索内容">
+                <button type="submit">搜索</button>
+            </form>
 
-                <form action="#" method="get">
-                    <input type="text" name="search" placeholder="请输入搜索内容">
-                    <button type="submit">搜索</button>
-                </form>
+            <nav aria-label="主导航" style="text-align: center; font-family: 黑体;">
+                <a href="index.html">首页</a>
+                <a href="nanshi.html">南狮</a>
+                <a href="beishi.html">北狮</a>
+            </nav>
 
-                <div>
-                    <nav aria-label="主导航">
-                        <a href="index.html">首页</a>
-                        <a href="nanshi.html">南狮</a> 
-                        <a href="beishi.html">北狮</a>
-                    </nav>
-                </div>
-                <div style="background-color: aliceblue; width: 100%; display: flex; gap: 10px;">
-                    <div id="content">
+            <div class="container-row">
+                <div id="content">
+                    <form action="wushiqiyuan.html" method="post" enctype="multipart/form-data" style="text-align: center;">
+                        <h2>校园舞狮大赛报名表</h2>
+                        <p>队伍名称：
+                            <input type="text" name="team_name" maxlength="15" placeholder="请输入队名，最多15字" required />
                         </p>
+                        <p>所属学院：
+                            <input type="text" name="college" placeholder="如：计算机学院" required />
+                        </p>
+                        <p>领队姓名：
+                            <input type="text" name="leader" maxlength="10" placeholder="请输入领队姓名" required />
+                        </p>
+                        <p>联系电话：
+                            <input type="tel" name="tel" pattern="1[3-9]\d{9}" placeholder="请输入11位手机号" required />
+                        </p>
+                        <p>联系邮箱：
+                            <input type="email" name="email" placeholder="用于接收比赛通知" />
+                        </p>
+                        <p>队员人数：
+                            <input type="number" name="member_count" min="2" max="30" value="2" required />
+                        </p>
+
+                        <p>参赛组别：
+                            <input type="radio" name="group" value="nan" required />南狮（醒狮）
+                            <input type="radio" name="group" value="bei" />北狮
+                            <input type="radio" name="group" value="mix" />南北混合
+                        </p>
+
+                        <p>套路类型：
+                            <input type="checkbox" name="routine" value="pingdi" />平地狮艺
+                            <input type="checkbox" name="routine" value="gaozhuang" />高桩醒狮
+                            <input type="checkbox" name="routine" value="chuantong" />传统节庆套路
+                            <input type="checkbox" name="routine" value="chuangyi" />自编创意套路
+                        </p>
+
+                        <p>参赛年级：
+                            <select name="grade">
+                                <option value="freshman">大一</option>
+                                <option value="sophomore" selected>大二</option>
+                                <option value="junior">大三</option>
+                            </select>
+                        </p>
+
+                        <p>狮头脸谱：
+                            <select name="lion_face">
+                                <option value="liubei">刘备狮（黄脸·仁义）</option>
+                                <option value="guangong">关公狮（红脸·忠义）</option>
+                                <option value="zhangfei">张飞狮（黑脸·勇猛）</option>
+                                <option value="other">其他/未定</option>
+                            </select>
+                        </p>
+
+                        <p>队伍简介：
+                            <textarea name="intro" rows="4" placeholder="可写队伍经历、获奖情况或参赛宣言"></textarea>
+                        </p>
+
+                        <p>队伍照片：
+                            <input type="file" name="photo" accept="image/*" />
+                        </p>
+
+                        <p>
+                            <input type="checkbox" name="agree" required />我已阅读比赛规则，承诺按时参赛并服从安排
+                        </p>
+
+                        <button type="submit">提交报名</button>
+                        <p><input type="reset" value="重置" /></p>
+                    </form>
                         <table border="1" cellpadding="8" cellspacing="0" style="width:85%;border-collapse:collapse;">
                         <thead>
                             <tr style="background:#f4f4f4;">
@@ -129,10 +194,31 @@
                                 </tr>
                             </tbody>
                         </table>
-                    </div>
-                    <div>
-                    </div>
                 </div>
-            </main>
-        </body>
+
+                <!-- 侧边菜单，对应你 CSS 的 #menu -->
+                <div id="menu">
+                    <h3>栏目导航</h3>
+                    <ul>
+                        <li><a href="baomingbiao.html">报名入口</a></li>
+                        <li><a href="#">南狮介绍</a></li>
+                        <li><a href="#">北狮介绍</a></li>
+                        <li><a href="#">舞狮视频</a></li>
+                        <li><a href="#">赛事活动</a></li>
+                        <li><a href="wushiqiyuan.html">舞狮起源</a></li>
+                    </ul>
+                    <br>
+                    <nav>
+                        <img class="small-img" src="img\xaio1.jpg" alt="小图1">
+                        <img class="small-img" src="img\xiao2.jpg" alt="小图2">
+                        <img class="small-img" src="img\xiao3.jpg" alt="小图3">
+                    </nav>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>非遗舞狮文化宣传网站｜作业展示</p>
+        </footer>
+    </body>
 </html>

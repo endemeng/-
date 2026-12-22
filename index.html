@@ -89,8 +89,24 @@
                     <video width="600" controls>
                         <source src="img/shipin.mp4" type="video/mp4">
                     </video>
-                    <button>下载</button>
-                    <button></button>
+                    <button id="likeBtn" style="padding:6px 12px;font-size:16px;cursor:pointer;border:none;border-radius:6px;background:#eee;">
+                        ❤️ 点赞 <span id="likeCount">0</span>
+                    </button>
+
+                    <script>
+                        const likeBtn = document.getElementById('likeBtn');
+                        const likeCount = document.getElementById('likeCount');
+                        let count = 0;
+
+                        likeBtn.onclick = function(){
+                            count++;
+                            likeCount.innerText = count;
+                            likeBtn.style.background = "#ff6b6b";
+                            likeBtn.style.color = "#fff";
+                            likeBtn.disabled = true;
+                        }
+                    </script>
+
 
                     <p>东汉汉章帝章和元年(87年),贵霜帝国向东汉进贡了一头金毛雄狮子，至此狮子首次传入中国。贵霜使者扬言朝野若有人能驯服此狮，便继续向汉朝进贡，否则断绝邦交。在贵霜使者走后，汉章帝先后选了三人驯狮，均未成功。后来金毛雄狮狂性发作，被宫人乱棒打死，宫人为逃避章帝降罪，于是将狮皮拔下，由宫人兄弟俩装扮成金毛狮子，一人逗引起舞，此举不但骗过了贵霜使臣，连章帝也信以为真，此事后来传出汉宫，老百姓认为舞狮子是为国争光、吉祥的象征。于是仿造狮子，表演狮子舞。舞狮从此风靡流行。东汉史学家班固在《礼乐志》中提到“象人”，似是史籍中最先有“狮”而且加以作“戏”，可以认为戏的表演形式是狮舞的开始。</p>
                     <p>三国时期，魏国人、广陵亭侯孟康在《象人》中写道：“若今戏如虾，狮子者也。”北朝时，龙舞被当时的统治者当成了保留节目。北魏(386～534年)武帝远征甘肃河西，俘虏胡人十万之多。魏武帝令胡人献舞娱乐。胡人以木雕兽头，两大五小，披兽衣，集八音乐，武士三十余人，起舞于御前。武帝龙心大悦，赐名“北魏瑞狮”，恩准俘虏回国。狮子舞便在北方流传开来，以后便有了“北狮”之称。</p>
@@ -100,16 +116,14 @@
 
                 </div>
 
-                <!-- 侧边菜单，对应你 CSS 的 #menu -->
+                <!-- 侧边菜单 -->
                 <div id="menu">
                     <h3>栏目导航</h3>
                     <ul>
                         <li><a href="baomingbiao.html">报名入口</a></li>
-                        <li><a href="#">南狮介绍</a></li>
-                        <li><a href="#">北狮介绍</a></li>
-                        <li><a href="#">舞狮视频</a></li>
-                        <li><a href="#">赛事活动</a></li>
-                        <li><a href="#">舞狮起源</a></li>
+                        <li><a href="nanshijieshap.html">南狮介绍</a></li>
+                        <li><a href="beishijieshao.html">北狮介绍</a></li>
+                        <li><a href="wushiqiyuan.html">舞狮起源</a></li>
                     </ul>
                     <br>
                     <nav>

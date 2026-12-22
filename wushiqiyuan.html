@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <title>非遗舞狮</title>
+        <link rel="stylesheet" href="css\wushi.css">
+    </head>
+    <body>
+        <header>
+            <div class="slider">
+                <div class="slider-wrap" id="wrap">
+                    <img src="img\image1.png" alt="图1">
+                    <img src="img\fengmian2.jpg" alt="图2">
+                    <img src="img\fengmian3.jpg" alt="图3">
+                    </div>
+                    <button class="slider-btn prev" onclick="prev()">←</button>
+                    <button class="slider-btn next" onclick="next()">→</button>
+                <div class="dot-box" id="dots"></div>
+            </div>
+
+            <script>
+            const wrap = document.getElementById('wrap');
+            const dotsBox = document.getElementById('dots');
+            let index = 0;
+            const imgNum = 3;
+            let timer;
+
+            for(let i=0;i<imgNum;i++){
+                const d = document.createElement('div');
+                d.className = 'dot';
+                if(i===0) d.classList.add('active');
+                d.onclick = ()=> go(i);
+                dotsBox.appendChild(d);
+            }
+            const dots = document.querySelectorAll('.dot');
+
+            function go(n){
+                index = n;
+                wrap.style.transform = `translateX(-${index * 100 / imgNum}%)`;
+                dots.forEach(d=>d.classList.remove('active'));
+                dots[index].classList.add('active');
+            }
+            function next(){
+                index = (index +1) % imgNum;
+                go(index);
+            }
+            function prev(){
+                index = (index -1 + imgNum) % imgNum;
+                go(index);
+            }
+            function autoPlay(){
+                timer = setInterval(next, 3000);
+            }
+            autoPlay();
+            document.querySelector('.slider').onmouseenter = ()=> clearInterval(timer);
+            document.querySelector('.slider').onmouseleave = ()=> autoPlay();
+            </script>
+        </header>
+
+        <main>
+            <form action="#" method="get">
+                <input type="text" name="search" placeholder="请输入搜索内容">
+                <button type="submit">搜索</button>
+            </form>
+
+            <nav aria-label="主导航" style="text-align: center; font-family: 黑体;">
+                <a href="index.html">首页</a>
+                <a href="nanshi.html">南狮</a>
+                <a href="beishi.html">北狮</a>
+            </nav>
+
+            <div class="container-row">
+                <div id="content">
+                   <h1 style="text-align: left;" font-family: 宋体;>舞狮：一门“假形”而生的中国功夫</h1>
+                   <p>舞狮，民间也叫 "狮子舞"" 太平乐 ""狮灯"，是人披上狮衣、藏起真身，去模仿狮子的
+                    形态、神态与脾气的传统表演艺术。它既是年节庙会上的热闹节目，也是一套以武术为骨、
+                    以鼓乐为魂的身体技艺。2006 年，狮舞被列入第一批国家级非物质文化遗产名录，佛山醒
+                    狮、遂溪醒狮、徐水舞狮、白纸坊太狮等先后入选。</p>
+                    <h3 style="text-align: left;" font-family: 宋体;>一、从西域贡狮到“百戏”之一种</h3>
+                    <p>有意思的是，中国本土并不产狮子。狮子原产于西亚、非洲一带，汉代张骞通西域之后，才作为贡品进入中原。人们先见到了这种 "异兽"，才有了模仿它的表演。</p>
+                    <P>狮舞的源头是汉代的 "假形" 之戏，属于 "百戏" 之一。据佛山大学教授谢中元介绍，狮戏传入后因彰显威严、祥瑞而受到汉天子青睐，成为宫廷常设表演项目；到汉末，已有文献记载 "假形扮饰" 的狮舞。</P>
+                    <P>唐代是狮舞的第一个高峰。宫廷最流行的是 "五方狮子舞"（属《太平乐》），五头狮子按青、赤、黄、白、黑五色分列五方，每狮由两人装扮，另有二人持绳拂逗弄，一百四十人的队伍伴唱《太平乐》。白居易《西凉伎》里写 "假面胡人假狮子，刻木为头丝作尾。金镀眼睛银贴齿，奋迅毛衣摆双耳"，几乎就是一具唐代狮头的说明书。现藏日本的《信西古乐图》也描绘了类似场景。</P>
+                    <P>宋代是转折点。狮舞从宫廷流向民间，与元宵灯节、社火结合，勾栏瓦舍里出现专门的 "狮子会"，宋金时期的相关文物可以佐证。也正是在这一时期，狮舞因地域、方言、审美不同，分化出**南狮**与**北狮**两大流派。</P>
+                    <p>明清两代，舞狮彻底 "下沉" 到民间组织：武馆、行会、宗族祠堂都养狮队。广东佛山、鹤山的武师把南拳身法与粤剧脸谱揉进狮艺，形成今天的醒狮；北京白纸坊的太狮老会起于清乾隆年间，同治年间重整为 "永寿长春太狮胜会"，狮头仿太和殿前石狮子，窝窝眼、血盆大口、翻鼻孔，一直沿用至今。</p>
+                    <p>近代还有一个关键变化：清末民初，广东一带把 "瑞狮" 改称 "**醒狮**"。一说" 瑞 "与" 睡 "谐音，国势衰微之际，民间取其" 唤醒国人 " 之意。这一改 ，舞狮就从单纯的祈福，变成了有民族情绪的身体表达。随后华人下南洋，狮队也跟着落地东南亚、欧美唐人街。</p>
+                    <h3 style="text-align: left;" font-family: 宋体;>二、南狮：一出有情节的武戏</h3>
+                    <p>南狮又称醒狮、广东狮，流行于广东、广西、福建、港澳以及海外华人社区。</p>
+                    <p>造型是写意的。狮头以南方石狮和粤剧脸谱为参照，高额圆头、额上一只独角、眼大而可动，竹篾扎架、纱纸糊裱、彩绘上光，眼睑、耳朵、嘴巴都能开合。传统上按三国人物脸谱分类：</p>
+                    <P>刘备狮（黄脸彩狮）：仁义温和，多用于喜庆迎宾</P>
+                    <P>关公狮（红脸）：忠义威武，商家开业最常用</P>
+                    <p>张飞狮（黑脸）：勇猛刚烈，多用于比武、"踢馆"</p>
+                    <h3 style="text-align: left;" font-family: 宋体;>三、北狮：一头看得见的真狮子</h3>
+                    <P>北狮流传于北京、天津、河北、山东、河南、安徽一带，气质与南狮截然相反</P>
+                    <P>造型是写实的。大头方口，全身披金黄色兽毛（传统用牦牛毛或麻），颈系一圈铃铛，走动时 "哗啦" 作响。北狮的原则是 "只见狮不见人"—— 舞者穿与狮毛同色的狮裤、狮鞋，只露出脚，远看就是一头活物在走</P>
+                    <P>角色是一对。北狮以太狮为核心，通常 "太狮"（大狮，两人）配 "少狮"（小狮，一人），谐音 "太师少师"，寓意世代高官。另有一个灵魂人物 ——引狮人（狮子郎），武士短打装扮，手持绣球在前逗引，狮子所有反应都由他勾出来，人与狮的互动才是北狮的看点</P>
+                    <p>绝活是杂技。滚绣球、上高台、踩梅花桩、过跷板、走方桌、翻跟斗，北狮把杂技和武术的难度直接搬到狮子身上。同样分文狮（搔痒、舔毛、打滚，温顺可爱）与武狮（跳跃、翻滚、登高，勇猛矫健）</p>
+                    <P>代表作里，北京白纸坊太狮是国家级非遗，特点是动作逼真、表情到位，狮脖上挂着七只铜铃，讲究 "甩铃" 的节奏；河北徐水舞狮被称为 "北狮之宗"，以 "狮子滚绣球" 闻名；安徽青狮则因青狮白额、身形俊朗自成一格。</P>
+                    <h3 style="text-align: left;" font-family: 宋体;>五、为什么它能活两千年</h3>
+                    <P>舞狮的底层逻辑其实很朴素：狮子是外来的神兽，人们赋予它驱邪纳吉的功能，于是它成了年节、开业、婚嫁、庙会、祠堂祭祀的通用 "吉祥开关"。点睛、开光、采青，本质都是仪式。</P>
+                    <P>但它能活到今天，靠的不只是吉祥话。它有三重支撑：武术给了身体，鼓乐给了节奏，宗族与行会给了组织和经费。粤港的武馆、北京的民间花会、海外同乡会馆，都是舞狮真正的载体。</P>
+                    <P>当代的舞狮正在两条路上同时走：一条是竞技化，中国龙狮运动协会制定竞赛规则，南狮高桩、北狮自选套路进入正式比赛，全国性和国际赛事常年不断；另一条是年轻化，LED 发光狮头、女子狮队、街舞与醒狮的混编、短视频里的 "狮头特写"，让这门老技艺重新出现在年轻人的屏幕上</P>
+                    <P>一句话总结：南狮演的是一头有性格的狮子，北狮扮的是一头真狮子；南狮看的是戏和胆，北狮看的是形和技。而它们共同的东西，是两个人把身体交给鼓点、在几十秒里变成一头兽的那份默契</P>
+                    </div>
+
+                <!-- 侧边菜单，对应你 CSS 的 #menu -->
+                <div id="menu">
+                    <h3>栏目导航</h3>
+                    <ul>
+                        <li><a href="baomingbiao.html">报名入口</a></li>
+                        <li><a href="#">南狮介绍</a></li>
+                        <li><a href="#">北狮介绍</a></li>
+                        <li><a href="#">舞狮视频</a></li>
+                        <li><a href="#">赛事活动</a></li>
+                        <li><a href="#">舞狮起源</a></li>
+                    </ul>
+                    <br>
+                    <nav>
+                        <img class="small-img" src="img\xaio1.jpg" alt="小图1">
+                        <img class="small-img" src="img\xiao2.jpg" alt="小图2">
+                        <img class="small-img" src="img\xiao3.jpg" alt="小图3">
+                    </nav>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>非遗舞狮文化宣传网站｜作业展示</p>
+        </footer>
+    </body>
+</html>
